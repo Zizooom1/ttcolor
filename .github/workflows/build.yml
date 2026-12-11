@@ -12,7 +12,7 @@ jobs:
           SDK=$(xcrun --sdk iphoneos --show-sdk-path)
           xcrun --sdk iphoneos clang -arch arm64 -isysroot "$SDK" \
             -miphoneos-version-min=14.0 -fobjc-arc -O2 -dynamiclib \
-            -framework UIKit -framework Foundation \
+            -framework UIKit -framework Foundation -framework CoreGraphics \
             -install_name @rpath/TTColorTweak.dylib \
             -o TTColorTweak.dylib TTColorTweak.m
           codesign -f -s - TTColorTweak.dylib
